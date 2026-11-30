@@ -52,41 +52,26 @@ rex.bind("ctrl+b>w", "pane.go_to")
 rex.bind("ctrl+b>f", "pane.float")
 rex.bind("ctrl+b>u", "session.undo_close")
 
--- tmux resize: ctrl+b then H/J/K/L resizes once and stays in resize mode,
--- so H/J/K/L (or h/j/k/l) keep resizing until Escape or Enter.
--- Each step restarts a 0.6s timer; when it fires with no new step, resize mode exits.
-local resize_timer
+-- tmux resize: ctrl+b then H/J/K/L resizes once and enters the "resize" key mode,
+-- where h/j/k/l (or H/J/K/L) keep resizing until Escape or Enter.
+-- The mode is exclusive, so stray keys don't reach the terminal while resizing.
+rex.mode("resize", { exclusive = true })
 rex.action({
-	name = "resize_exit",
-	title = "Exit Resize Mode",
-	run = function(ctx, args)
-		rex.client.queue("client.mode.exit")
-	end,
-})
-rex.action({
-	name = "resize_step",
-	title = "Resize Pane (repeatable)",
+	name = "resize_enter",
+	title = "Resize Pane (enter resize mode)",
 	args = { direction = "string" },
 	run = function(ctx, args)
 		rex.client.queue("pane.resize", { direction = args.direction })
 		rex.client.queue("client.mode.enter", { name = "resize" })
-		if resize_timer then
-			resize_timer:kill()
-		end
-		resize_timer = rex.exec.start({
-			"sh",
-			"-c",
-			'sleep 0.3 && exec "$0" do resize_exit',
-			"~/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex",
-		}, { detach = true })
 	end,
 })
-rex.mode("resize", { exclusive = true })
 for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
-	rex.bind("ctrl+b>shift+" .. key, "resize_step", { direction = dir })
-	rex.bind("resize/" .. key, "resize_step", { direction = dir })
-	rex.bind("resize/shift+" .. key, "resize_step", { direction = dir })
+	rex.bind("ctrl+b>shift+" .. key, "resize_enter", { direction = dir })
+	rex.bind("resize/" .. key, "pane.resize", { direction = dir })
+	rex.bind("resize/shift+" .. key, "pane.resize", { direction = dir, amount = 15 })
 end
+rex.bind("resize/enter", "client.mode.exit")
+rex.bind("resize/=", "pane.balance")
 rex.bind("ctrl+b>alt+left", "pane.resize", { direction = "left" })
 rex.bind("ctrl+b>alt+down", "pane.resize", { direction = "down" })
 rex.bind("ctrl+b>alt+up", "pane.resize", { direction = "up" })
