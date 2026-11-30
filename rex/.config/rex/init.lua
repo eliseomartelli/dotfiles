@@ -72,10 +72,6 @@ for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
 end
 rex.bind("resize/enter", "client.mode.exit")
 rex.bind("resize/=", "pane.balance")
-rex.bind("ctrl+b>alt+left", "pane.resize", { direction = "left" })
-rex.bind("ctrl+b>alt+down", "pane.resize", { direction = "down" })
-rex.bind("ctrl+b>alt+up", "pane.resize", { direction = "up" })
-rex.bind("ctrl+b>alt+right", "pane.resize", { direction = "right" })
 
 -- tmux misc
 rex.bind("ctrl+b>shift+;", "client.palette.toggle") -- :
