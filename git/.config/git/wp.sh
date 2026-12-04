@@ -15,7 +15,7 @@ rows=$(git worktree list --porcelain | awk -v RS= -F'\n' '
     if (l != "(bare)") printf "%s\t%s\n", l, p }')
 [ -n "$rows" ] || { echo "git wp: no worktrees found" >&2; exit 1; }
 
-if [ -n "$REX_SESSION" ] && command -v rex >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
+if [ -n "$REX_BLOCK$REX_SESSION" ] && command -v rex >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
   if out=$(printf '%s' "$rows" | jq -Rs --arg q "$*" '{rows: ., query: $q}' \
     | rex do git_wp --args - --json --timeout 10m 2>/dev/null); then
     printf '%s\n' "$out" | jq -r 'select(. != null and . != "")'
