@@ -87,8 +87,8 @@ rex.action({
 })
 rex.bind("ctrl+b>shift+/", "keyhelp") -- ?
 
--- floating pane (like tmux popup)
-rex.bind("ctrl+b>enter", "pane.new_floating")
+-- quick terminal (like tmux popup): shows a terminal over any app, or hides it
+rex.bind("ctrl+b>enter", "client.quick_terminal.toggle")
 
 -- Worktree picker for `git wp` (git/.config/git/wp.sh). `rows` is "label<TAB>path"
 -- lines; the chosen path is the action's result, printed by `rex do`.
