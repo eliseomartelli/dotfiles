@@ -75,12 +75,10 @@ brew install --cask \
 	font-meslo-lg-nerd-font \
 	mactex-no-gui \
 	rapidapi \
+	rex-app \
 	tg-pro \
 	unsloth \
 ;
-
-# Installed outside Homebrew:
-#   rex      - https://rex.superlogical.com (config: dotfiles/rex)
 
 git clone https://github.com/tmux-plugins/tpm ~/.local/share/tmux/plugins/tpm
 
