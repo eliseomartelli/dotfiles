@@ -73,6 +73,9 @@ end
 rex.bind("resize/enter", "client.mode.exit")
 rex.bind("resize/=", "pane.balance")
 
+-- tmux copy mode (prefix [).
+rex.bind("ctrl+b>[", "pane.copy_mode.enter")
+
 -- tmux misc
 rex.bind("ctrl+b>shift+;", "client.palette.toggle") -- :
 rex.action({
