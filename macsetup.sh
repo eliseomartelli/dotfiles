@@ -75,7 +75,7 @@ brew install --cask \
 	font-meslo-lg-nerd-font \
 	mactex-no-gui \
 	rapidapi \
-	rex-app \
+	rex-app@snapshot \
 	tg-pro \
 	unsloth \
 ;
